@@ -20,10 +20,8 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Web app**: `backend/src/` (C#) and `frontend/src/` (React)
+- Paths shown below assume this web app structure.
 
 <!-- 
   ============================================================================
@@ -48,9 +46,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create project structure (`backend` and `frontend` folders) per implementation plan.
+- [ ] T002 Initialize C# .NET solution in `backend/` and React application in `frontend/`.
+- [ ] T003 [P] Configure ESLint/Prettier for frontend and code analysis rules for backend.
 
 ---
 
@@ -62,12 +60,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Setup database schema and migrations project in `backend/src/Infrastructure/`.
+- [ ] T005 [P] Implement Microsoft Identity for authentication.
+- [ ] T006 [P] Setup API routing, versioning, and middleware in the C# `Api` project.
+- [ ] T007 Create base domain entities and interfaces in `backend/src/Domain/`.
+- [ ] T008 Configure Serilog or a similar structured logging library for the backend.
+- [ ] T009 Setup environment configuration (`appsettings.json`, `.env`) for both backend and frontend.
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +77,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (Write these first!) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
-
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] API contract test for [endpoint] in `backend/tests/`.
+- [ ] T011 [P] [US1] React component test for [Component] in `frontend/src/components/`.
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Create [Entity] model in `backend/src/Domain/Entities/`.
+- [ ] T013 [P] [US1] Create React component in `frontend/src/components/[Component].tsx`.
+- [ ] T014 [US1] Implement [Service] in `backend/src/Application/Services/` (depends on T012).
+- [ ] T015 [US1] Implement API controller in `backend/src/Api/Controllers/[Controller].cs`.
+- [ ] T016 [US1] Add validation and error handling for the API endpoint.
+- [ ] T017 [US1] Add logging for user story 1 operations in the backend.
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +101,17 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (Write these first!) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] API contract test for [endpoint] in `backend/tests/`.
+- [ ] T019 [P] [US2] React component test for [Component] in `frontend/src/`.
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Create [Entity] model in `backend/src/Domain/Entities/`.
+- [ ] T021 [US2] Implement business logic in `backend/src/Application/`.
+- [ ] T022 [US2] Implement API endpoint in `backend/src/Api/`.
+- [ ] T023 [US2] Implement UI component in `frontend/src/pages/[Page].tsx`.
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +123,14 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (Write these first!) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] API test for [endpoint] in `backend/tests/`.
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T025 [US3] Implement backend logic in `backend/src/`.
+- [ ] T026 [US3] Implement frontend component in `frontend/src/`.
 
 **Checkpoint**: All user stories should now be independently functional
 

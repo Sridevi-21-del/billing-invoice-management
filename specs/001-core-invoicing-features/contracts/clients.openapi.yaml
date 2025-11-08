@@ -1,0 +1,76 @@
+openapi: 3.0.0
+info:
+  title: Clients API
+  version: 1.0.0
+  description: API for Owners to manage their clients.
+
+paths:
+  /api/v1/clients:
+    get:
+      summary: List all clients for the current Owner
+      responses:
+        '200':
+          description: A list of clients.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Client'}
+    post:
+      summary: Create a new client for the current Owner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: {type: string}
+                contactEmail: {type: string, format: email}
+      responses:
+        '201':
+          description: The newly created client.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Client'}
+
+  /api/v1/clients/{id}:
+    get:
+      summary: Get details of a specific client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Client details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Client'}
+    put:
+      summary: Update a client's details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Client'}
+      responses:
+        '200':
+          description: The updated client.
+
+components:
+  schemas:
+    Client:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string}
+        contactEmail: {type: string, format: email}
+        ownerId: {type: string, format: uuid}
+        createdAt: {type: string, format: date-time}

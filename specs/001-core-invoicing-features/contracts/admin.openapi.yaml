@@ -1,0 +1,76 @@
+openapi: 3.0.0
+info:
+  title: Admin API
+  version: 1.0.0
+  description: API for system administrators.
+
+paths:
+  /api/v1/admin/users:
+    get:
+      summary: List all users in the system
+      responses:
+        '200':
+          description: A list of all users.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/User'}
+
+  /api/v1/admin/users/{id}:
+    get:
+      summary: Get details of a specific user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: User details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+    put:
+      summary: Update a user's role or details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role: {type: string, enum: [Admin, Owner, Client]}
+      responses:
+        '200':
+          description: The updated user.
+
+  /api/v1/admin/transactions:
+    get:
+      summary: Get a report of all transactions
+      parameters:
+        - name: startDate
+          in: query
+          schema: {type: string, format: date}
+        - name: endDate
+          in: query
+          schema: {type: string, format: date}
+      responses:
+        '200':
+          description: A list of transactions.
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        fullName: {type: string}
+        email: {type: string, format: email}
+        role: {type: string, enum: [Admin, Owner, Client]}
+        createdAt: {type: string, format: date-time}

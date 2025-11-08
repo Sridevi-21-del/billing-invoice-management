@@ -1,0 +1,92 @@
+openapi: 3.0.0
+info:
+  title: Subscriptions API
+  version: 1.0.0
+  description: API for managing client subscriptions and plans.
+
+paths:
+  /api/v1/subscription-plans:
+    get:
+      summary: List all available subscription plans
+      responses:
+        '200':
+          description: A list of subscription plans.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/SubscriptionPlan'}
+    post:
+      summary: Create a new subscription plan (Admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SubscriptionPlan'}
+      responses:
+        '201':
+          description: The created subscription plan.
+
+  /api/v1/subscriptions:
+    post:
+      summary: Subscribe a client to a new plan (Owner only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientId: {type: string, format: uuid}
+                planId: {type: string, format: uuid}
+      responses:
+        '201':
+          description: The newly created subscription.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Subscription'}
+
+  /api/v1/subscriptions/{id}:
+    get:
+      summary: Get details of a specific subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Subscription details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Subscription'}
+    delete:
+      summary: Cancel a subscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: The canceled subscription with a prorated refund transaction.
+
+components:
+  schemas:
+    SubscriptionPlan:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string}
+        price: {type: number, format: decimal}
+        billingCycle: {type: string, enum: [Monthly, Yearly]}
+
+    Subscription:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        clientId: {type: string, format: uuid}
+        planId: {type: string, format: uuid}
+        status: {type: string, enum: [Active, Canceled, PastDue]}
+        startDate: {type: string, format: date-time}
+        endDate: {type: string, format: date-time}

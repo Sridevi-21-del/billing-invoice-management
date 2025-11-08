@@ -11,27 +11,28 @@
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: C# (.NET), TypeScript (React)
+**Primary Dependencies**: ASP.NET Core, Entity Framework Core, React, Bootstrap, @tabler/core
+**Storage**: PostgreSQL (via Supabase)
+**Authentication**: Microsoft Identity Framework
+**Testing**: [NEEDS CLARIFICATION: e.g., xUnit, NUnit, Jest, React Testing Library]
+**Target Platform**: Web Browsers
+**Project Type**: Web Application
+**Performance Goals**: [domain-specific, e.g., <200ms p95 response time or NEEDS CLARIFICATION]
+**Constraints**: [NEEDS CLARIFICATION]
+**Scale/Scope**: [NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **[ ] Principle I (Tech Stack):** Does the proposed solution use only approved technologies (React, TS, Bootstrap, Tabler, C#/.NET, PostgreSQL, MS Identity)?
+- **[ ] Principle II (Architecture):** Does the design adhere to modular, clean code, and SOLID principles?
+- **[ ] Principle III (API Versioning):** Are any API changes versioned correctly?
+- **[ ] Principle IV (CI/CD):** Are automated tests included to run in the pipeline?
+- **[ ] Principle V (Code Review):** Is the work structured to facilitate a clear peer review?
+- **[ ] Principle VI (Documentation):** Is there a plan for documenting new API endpoints or complex logic?
+- **[ ] Principle VII (Security):** Are all credentials and sensitive data handled securely, with no secrets in the codebase?
 
 ## Project Structure
 
@@ -48,47 +49,25 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# Web Application Structure
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+│   ├── Api/                 # Controllers, DTOs, versioning
+│   ├── Application/         # Business logic, services
+│   ├── Domain/              # Core entities, interfaces
+│   └── Infrastructure/      # Database, external services
+└── tests/                   # Unit and integration tests for backend
 
 frontend/
 ├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+│   ├── components/          # Reusable React components
+│   ├── pages/               # Top-level page components
+│   ├── services/            # API clients, state management
+│   ├── styles/              # Custom styles, overrides
+│   └── App.tsx
+└── tests/                   # Tests for React components
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

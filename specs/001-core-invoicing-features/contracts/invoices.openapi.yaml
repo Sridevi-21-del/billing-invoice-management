@@ -1,0 +1,98 @@
+openapi: 3.0.0
+info:
+  title: Invoices API
+  version: 1.0.0
+  description: API for managing and paying invoices.
+
+paths:
+  /api/v1/invoices:
+    get:
+      summary: List all invoices for the current user (Client or Owner)
+      parameters:
+        - name: clientId
+          in: query
+          required: false
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: A list of invoices.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Invoice'}
+
+  /api/v1/invoices/{id}:
+    get:
+      summary: Get details of a specific invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Invoice details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Invoice'}
+
+  /api/v1/invoices/{id}/pay:
+    post:
+      summary: Initiate payment for a specific invoice
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                paymentMethodToken: {type: string}
+                paymentProvider: {type: string, enum: [Stripe, Razorpay, PayU]}
+      responses:
+        '200':
+          description: Payment successful transaction details.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Transaction'}
+        '400':
+          description: Payment failed.
+
+components:
+  schemas:
+    Invoice:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        invoiceNumber: {type: string}
+        clientId: {type: string, format: uuid}
+        issueDate: {type: string, format: date-time}
+        dueDate: {type: string, format: date-time}
+        status: {type: string, enum: [Draft, Sent, Paid, Void]}
+        totalAmount: {type: number, format: decimal}
+        lineItems:
+          type: array
+          items: {$ref: '#/components/schemas/LineItem'}
+
+    LineItem:
+      type: object
+      properties:
+        description: {type: string}
+        quantity: {type: integer}
+        unitPrice: {type: number, format: decimal}
+        total: {type: number, format: decimal}
+
+    Transaction:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        amount: {type: number, format: decimal}
+        type: {type: string, enum: [Payment, Refund, Credit]}
+        status: {type: string, enum: [Success, Failed]}
+        paymentGatewayReference: {type: string}
